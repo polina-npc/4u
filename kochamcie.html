@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dla Ciebie 💌</title>
+  <style>
+    :root {
+      --bg: #f6efe9;
+      --window-bg: #fffdf9;
+      --border: #2b2129;
+      --accent: #e85d75;
+      --accent-dark: #c94059;
+      --env-body: #f3d5dc;
+      --env-flap: #eab8c4;
+      --shadow: #2b2129;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg);
+      background-image: radial-gradient(#d8c3cc 1px, transparent 1px);
+      background-size: 18px 18px;
+      font-family: "Courier New", Courier, monospace;
+      color: var(--border);
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    /* Ретро-окно */
+    .window {
+      width: 100%;
+      max-width: 400px;
+      background: var(--window-bg);
+      border: 3px solid var(--border);
+      box-shadow: 6px 6px 0 var(--shadow);
+      position: relative;
+      z-index: 2;
+    }
+
+    .title-bar {
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 12px;
+      border-bottom: 3px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .title-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border: 2px solid var(--border);
+      background: #fffdf9;
+    }
+
+    .content {
+      padding: 28px 22px 30px;
+      text-align: center;
+    }
+
+    /* Конверт */
+    .envelope-wrap {
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease;
+      display: inline-block;
+    }
+
+    .envelope-wrap:hover {
+      transform: translateY(-3px);
+    }
+
+    .envelope-wrap:active {
+      transform: translateY(1px);
+    }
+
+    .envelope {
+      width: 240px;
+      height: 150px;
+      background: var(--env-body);
+      border: 3px solid var(--border);
+      position: relative;
+      margin: 0 auto 16px;
+      box-shadow: 4px 4px 0 rgba(43, 33, 41, 0.2);
+      overflow: hidden;
+    }
+
+    /* Клапан конверта */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 117px solid transparent;
+      border-right: 117px solid transparent;
+      border-top: 82px solid var(--env-flap);
+      z-index: 2;
+    }
+
+    .flap-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Сердечко-печать */
+    .seal {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 46px;
+      background: var(--accent);
+      border: 3px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      z-index: 4;
+      animation: pulse 1.4s infinite;
+      box-shadow: 2px 2px 0 var(--border);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.1); }
+    }
+
+    .hint {
+      font-size: 14px;
+      font-weight: bold;
+      background: #fbe3e8;
+      border: 2px solid var(--border);
+      display: inline-block;
+      padding: 6px 14px;
+    }
+
+    /* Открытое письмо */
+    .letter {
+      display: none;
+      text-align: left;
+      background: #fff;
+      border: 2px dashed var(--border);
+      padding: 20px 18px;
+      line-height: 1.6;
+      font-size: 15px;
+      animation: popIn 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    .letter.open {
+      display: block;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .letter-greeting {
+      font-weight: bold;
+      font-size: 17px;
+      margin-bottom: 10px;
+      color: var(--accent-dark);
+    }
+
+    .letter-sign {
+      margin-top: 14px;
+      text-align: right;
+      font-weight: bold;
+    }
+
+    .again-btn {
+      margin-top: 18px;
+      background: var(--accent);
+      color: #fff;
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0 var(--border);
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .again-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+
+    /* Вылетающие сердечки */
+    .floating-heart {
+      position: fixed;
+      font-size: 20px;
+      pointer-events: none;
+      z-index: 10;
+      animation: flyUp 1.4s ease-out forwards;
+    }
+
+    @keyframes flyUp {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.8);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.3);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="window">
+    <div class="title-bar">
+      <span>message_for_you.exe</span>
+      <div class="title-dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- Закрытый конверт -->
+      <div id="closedState" class="envelope-wrap" onclick="openLetter(event)">
+        <div class="envelope">
+          <div class="flap"></div>
+          <svg class="flap-line" viewBox="0 0 240 150">
+            <polyline points="0,0 120,82 240,0" fill="none" stroke="#2b2129" stroke-width="3"/>
+          </svg>
+          <div class="seal">❤️</div>
+        </div>
+        <div class="hint">Kliknij serduszko ✨</div>
+      </div>
+
+      <!-- Текст письма -->
+      <div id="letterCard" class="letter">
+        <div class="letter-greeting">Adaś,</div>
+        <p>
+          Chciałam Ci tylko zostawić małą wiadomość w środku dnia — bardzo się cieszę, że jesteś. Mam nadzieję, że masz dzisiaj dobry, spokojny dzień!
+        </p>
+        <div class="letter-sign">Twoja Polina ❤️</div>
+      </div>
+
+      <button id="burstBtn" class="again-btn" style="display: none;" onclick="spawnHearts(event)">
+        Jeszcze trochę serduszek ❤️
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function spawnHearts(e) {
+      const hearts = ["❤️", "💖", "✨", "🐾", "💌"];
+      const originX = e ? e.clientX : window.innerWidth / 2;
+      const originY = e ? e.clientY : window.innerHeight / 2;
+
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement("div");
+        el.className = "floating-heart";
+        el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+        const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.4;
+        const distance = 70 + Math.random() * 110;
+        const dx = Math.cos(angle) * distance + "px";
+        const dy = (Math.sin(angle) * distance - 50) + "px";
+
+        el.style.left = originX + "px";
+        el.style.top = originY + "px";
+        el.style.setProperty("--dx", dx);
+        el.style.setProperty("--dy", dy);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1400);
+      }
+    }
+
+    function openLetter(e) {
+      document.getElementById("closedState").style.display = "none";
+      document.getElementById("letterCard").classList.add("open");
+      document.getElementById("burstBtn").style.display = "inline-block";
+      spawnHearts(e);
+    }
+  </script>
+</body>
+</html>

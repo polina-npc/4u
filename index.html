@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dla Ciebie 💌</title>
+  <title>Ciasteczko z niespodzianką 🥠</title>
   <style>
     :root {
-      --bg: #f6efe9;
-      --window-bg: #fffdf9;
-      --border: #2b2129;
-      --accent: #e85d75;
-      --accent-dark: #c94059;
-      --env-body: #f3d5dc;
-      --env-flap: #eab8c4;
-      --shadow: #2b2129;
+      --bg: #eef3ec;
+      --dot: #c8d6c3;
+      --card: #fffdf8;
+      --ink: #252b26;
+      --sage: #7ea183;
+      --sage-dark: #5d7e62;
+      --butter: #f7dfa1;
     }
 
     * {
@@ -28,282 +27,262 @@
       align-items: center;
       justify-content: center;
       background-color: var(--bg);
-      background-image: radial-gradient(#d8c3cc 1px, transparent 1px);
-      background-size: 18px 18px;
+      background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
       font-family: "Courier New", Courier, monospace;
-      color: var(--border);
+      color: var(--ink);
       padding: 20px;
-      overflow: hidden;
     }
 
-    /* Ретро-окно */
-    .window {
+    .device {
       width: 100%;
-      max-width: 400px;
-      background: var(--window-bg);
-      border: 3px solid var(--border);
-      box-shadow: 6px 6px 0 var(--shadow);
-      position: relative;
-      z-index: 2;
+      max-width: 390px;
+      background: var(--card);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 20px;
     }
 
-    .title-bar {
-      background: var(--accent);
-      color: #fff;
-      padding: 8px 12px;
-      border-bottom: 3px solid var(--border);
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 12px;
       font-weight: bold;
-      font-size: 14px;
-      letter-spacing: 0.5px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px dashed var(--ink);
     }
 
-    .title-dots {
+    .mini-menu {
       display: flex;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 16px;
     }
 
-    .dot {
-      width: 11px;
-      height: 11px;
-      border: 2px solid var(--border);
-      background: #fffdf9;
+    .menu-link {
+      text-decoration: none;
+      color: var(--ink);
+      background: #f6f9f5;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 2px 2px 0 var(--ink);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
     }
 
-    .content {
-      padding: 28px 22px 30px;
+    .menu-link:hover {
+      background: var(--butter);
+      transform: translateY(-1px);
+    }
+
+    .menu-link:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .menu-link.active {
+      background: var(--butter);
+    }
+
+    .pill {
+      background: var(--butter);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    .cookie-stage {
       text-align: center;
+      padding: 10px 0 18px;
     }
 
-    /* Конверт */
-    .envelope-wrap {
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.15s ease;
-      display: inline-block;
-    }
-
-    .envelope-wrap:hover {
-      transform: translateY(-3px);
-    }
-
-    .envelope-wrap:active {
-      transform: translateY(1px);
-    }
-
-    .envelope {
-      width: 240px;
-      height: 150px;
-      background: var(--env-body);
-      border: 3px solid var(--border);
-      position: relative;
-      margin: 0 auto 16px;
-      box-shadow: 4px 4px 0 rgba(43, 33, 41, 0.2);
-      overflow: hidden;
-    }
-
-    /* Клапан конверта */
-    .flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 0;
-      height: 0;
-      border-left: 117px solid transparent;
-      border-right: 117px solid transparent;
-      border-top: 82px solid var(--env-flap);
-      z-index: 2;
-    }
-
-    .flap-line {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    /* Сердечко-печать */
-    .seal {
-      position: absolute;
-      top: 52px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 46px;
-      height: 46px;
-      background: var(--accent);
-      border: 3px solid var(--border);
+    .cookie-btn {
+      background: var(--butter);
+      border: 3px solid var(--ink);
       border-radius: 50%;
-      display: flex;
+      width: 108px;
+      height: 108px;
+      font-size: 52px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      z-index: 4;
-      animation: pulse 1.4s infinite;
-      box-shadow: 2px 2px 0 var(--border);
     }
 
-    @keyframes pulse {
-      0%, 100% { transform: translateX(-50%) scale(1); }
-      50% { transform: translateX(-50%) scale(1.1); }
+    .cookie-btn:hover {
+      transform: translateY(-3px) rotate(-4deg);
     }
 
-    .hint {
-      font-size: 14px;
+    .cookie-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .wiggle {
+      animation: wiggle 0.35s ease;
+    }
+
+    @keyframes wiggle {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-10deg) scale(1.08); }
+      50% { transform: rotate(10deg) scale(1.08); }
+      75% { transform: rotate(-5deg) scale(1.03); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .caption {
+      margin-top: 12px;
+      font-size: 13px;
       font-weight: bold;
-      background: #fbe3e8;
-      border: 2px solid var(--border);
-      display: inline-block;
-      padding: 6px 14px;
+      opacity: 0.85;
     }
 
-    /* Открытое письмо */
-    .letter {
-      display: none;
-      text-align: left;
-      background: #fff;
-      border: 2px dashed var(--border);
-      padding: 20px 18px;
-      line-height: 1.6;
+    .slip-box {
+      min-height: 112px;
+      background: #f6f9f5;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.55;
       font-size: 15px;
-      animation: popIn 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      position: relative;
     }
 
-    .letter.open {
-      display: block;
-    }
-
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.88) translateY(8px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .letter-greeting {
+    .slip-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
       font-weight: bold;
-      font-size: 17px;
-      margin-bottom: 10px;
-      color: var(--accent-dark);
+      color: var(--sage-dark);
+      margin-bottom: 6px;
     }
 
-    .letter-sign {
-      margin-top: 14px;
-      text-align: right;
-      font-weight: bold;
+    .pop {
+      animation: slipPop 0.28s ease-out;
     }
 
-    .again-btn {
-      margin-top: 18px;
-      background: var(--accent);
+    @keyframes slipPop {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .actions {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-main {
+      flex: 1;
+      background: var(--sage);
       color: #fff;
-      border: 2px solid var(--border);
-      box-shadow: 3px 3px 0 var(--border);
-      padding: 7px 14px;
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 10px 12px;
       font-family: inherit;
       font-size: 13px;
       font-weight: bold;
       cursor: pointer;
     }
 
-    .again-btn:active {
+    .btn-main:active {
       transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 var(--border);
+      box-shadow: 1px 1px 0 var(--ink);
     }
 
-    /* Вылетающие сердечки */
-    .floating-heart {
-      position: fixed;
-      font-size: 20px;
-      pointer-events: none;
-      z-index: 10;
-      animation: flyUp 1.4s ease-out forwards;
-    }
-
-    @keyframes flyUp {
-      0% {
-        opacity: 1;
-        transform: translate(0, 0) scale(0.8);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(var(--dx), var(--dy)) scale(1.3);
-      }
+    .footer-note {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.75;
     }
   </style>
 </head>
 <body>
 
-  <div class="window">
-    <div class="title-bar">
-      <span>message_for_you.exe</span>
-      <div class="title-dots">
-        <span class="dot"></span>
-        <span class="dot"></span>
-      </div>
+  <div class="device">
+    <div class="top-bar">
+      <span>FORTUNE_BOX v1.0</span>
+      <span class="pill" id="counter">otwarte: 0</span>
     </div>
 
-    <div class="content">
-      <!-- Закрытый конверт -->
-      <div id="closedState" class="envelope-wrap" onclick="openLetter(event)">
-        <div class="envelope">
-          <div class="flap"></div>
-          <svg class="flap-line" viewBox="0 0 240 150">
-            <polyline points="0,0 120,82 240,0" fill="none" stroke="#2b2129" stroke-width="3"/>
-          </svg>
-          <div class="seal">❤️</div>
-        </div>
-        <div class="hint">Kliknij serduszko ✨</div>
-      </div>
+    <nav class="mini-menu" aria-label="Nawigacja">
+      <a class="menu-link active" href="index.html" aria-current="page">🥠 Ciasteczko</a>
+      <a class="menu-link" href="kochamcie.html">💌 Dla Ciebie</a>
+      <a class="menu-link" href="orka.html">🐋 Orka</a>
+    </nav>
 
-      <!-- Текст письма -->
-      <div id="letterCard" class="letter">
-        <div class="letter-greeting">Adaś,</div>
-        <p>
-          Chciałam Ci tylko zostawić małą wiadomość w środku dnia — bardzo się cieszę, że jesteś. Mam nadzieję, że masz dzisiaj dobry, spokojny dzień!
-        </p>
-        <div class="letter-sign">Twoja Polina ❤️</div>
-      </div>
-
-      <button id="burstBtn" class="again-btn" style="display: none;" onclick="spawnHearts(event)">
-        Jeszcze trochę serduszek ❤️
+    <div class="cookie-stage">
+      <button class="cookie-btn" id="cookieBtn" onclick="drawFortune()" aria-label="Otwórz ciasteczko">
+        🥠
       </button>
+      <div class="caption">Kliknij ciasteczko, żeby wylosować karteczkę</div>
     </div>
+
+    <div class="slip-box" id="slipBox">
+      <div class="slip-tag">gotowe</div>
+      <div id="slipText">Twój mały generator dobrego nastroju czeka na pierwszy klik ✨</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-main" onclick="drawFortune()">Losuj jeszcze raz 🎲</button>
+    </div>
+
+    <div class="footer-note">Mały prezent 💚</div>
   </div>
 
   <script>
-    function spawnHearts(e) {
-      const hearts = ["❤️", "💖", "✨", "🐾", "💌"];
-      const originX = e ? e.clientX : window.innerWidth / 2;
-      const originY = e ? e.clientY : window.innerHeight / 2;
+    const fortunes = [
+      { tag: "komplement", text: "Masz dzisiaj świetny vibe. Serio, trzymaj ten poziom ✨" },
+      { tag: "przypomnienie", text: "Zrób sobie chwilę przerwy, napij się wody i nie bierz wszystkiego na raz 🌿" },
+      { tag: "dla ciebie", text: "Fajnie, że jesteś obok. Nawet zwykły dzień z Tobą robi się lepszy ❤️" },
+      { tag: "na dziś", text: "Dzisiaj pójdzie Ci łatwiej, niż myślisz. Jeden mały krok i do przodu 🚀" },
+      { tag: "uśmiech", text: "Jeśli jeszcze się dzisiaj nie uśmiechnąłeś — to jest ten moment 😊" },
+      { tag: "wieczorny", text: "Wieczorem zasłużony odpoczynek. Daj sobie dzisiaj trochę luzu 🌙" },
+      { tag: "mała rzecz", text: "Warto czasem zwolnić i złapać coś miłego po drodze, nawet drobiazg 🐾" }
+    ];
 
-      for (let i = 0; i < 14; i++) {
-        const el = document.createElement("div");
-        el.className = "floating-heart";
-        el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    let count = 0;
+    let lastIndex = -1;
 
-        const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.4;
-        const distance = 70 + Math.random() * 110;
-        const dx = Math.cos(angle) * distance + "px";
-        const dy = (Math.sin(angle) * distance - 50) + "px";
-
-        el.style.left = originX + "px";
-        el.style.top = originY + "px";
-        el.style.setProperty("--dx", dx);
-        el.style.setProperty("--dy", dy);
-
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1400);
+    function drawFortune() {
+      let idx = Math.floor(Math.random() * fortunes.length);
+      if (fortunes.length > 1 && idx === lastIndex) {
+        idx = (idx + 1) % fortunes.length;
       }
-    }
+      lastIndex = idx;
 
-    function openLetter(e) {
-      document.getElementById("closedState").style.display = "none";
-      document.getElementById("letterCard").classList.add("open");
-      document.getElementById("burstBtn").style.display = "inline-block";
-      spawnHearts(e);
+      count += 1;
+      document.getElementById("counter").textContent = "otwarte: " + count;
+
+      const btn = document.getElementById("cookieBtn");
+      btn.classList.remove("wiggle");
+      void btn.offsetWidth;
+      btn.classList.add("wiggle");
+
+      const box = document.getElementById("slipBox");
+      box.classList.remove("pop");
+      void box.offsetWidth;
+      box.classList.add("pop");
+
+      const item = fortunes[idx];
+      box.innerHTML = `
+        <div class="slip-tag">${item.tag}</div>
+        <div>${item.text}</div>
+      `;
     }
   </script>
 </body>
